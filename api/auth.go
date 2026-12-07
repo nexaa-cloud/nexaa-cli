@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -26,9 +27,13 @@ func Login(username, password string) error {
 	data.Set("username", username)
 	data.Set("password", password)
 	data.Set("grant_type", "password")
-	data.Set("client_id", "cloud-tilaa")
+	data.Set("client_id", config.KEYCLOAK_CLIENT_ID)
 
-	req, err := http.NewRequest("POST", config.KEYCLOAK_URL+"/realms/tilaa/protocol/openid-connect/token", strings.NewReader(data.Encode()))
+	req, err := http.NewRequest(
+		http.MethodPost,
+		config.KEYCLOAK_URL+"/realms/"+config.KEYCLOAK_REALM+"/protocol/openid-connect/token",
+		strings.NewReader(data.Encode()),
+	)
 	if err != nil {
 		return err
 	}
@@ -43,7 +48,6 @@ func Login(username, password string) error {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-
 		if resp.StatusCode == http.StatusUnauthorized {
 			return fmt.Errorf("invalid credentials: unauthorized")
 		}
@@ -61,13 +65,11 @@ func Login(username, password string) error {
 		return fmt.Errorf("failed to parse OAuth response: %v", err)
 	}
 
-	// Save the token and refresh token in config
 	config.AccessToken = oauthResp.AccessToken
 	config.RefreshToken = oauthResp.RefreshToken
 	config.ExpiresAt = time.Now().Add(time.Duration(oauthResp.ExpiresIn) * time.Second).UnixMicro()
 
-	err = config.SaveConfig()
-	if err != nil {
+	if err := config.SaveConfig(); err != nil {
 		return fmt.Errorf("failed to store config: %v", err)
 	}
 
@@ -127,6 +129,7 @@ func RefreshAKToken() error {
 			return fmt.Errorf("failed to load config: %v", err)
 		}
 	}
+
 	if config.ApiKey == "" {
 		return fmt.Errorf("api key missing, please run 'nexaa login'")
 	}
@@ -142,4 +145,23 @@ func RefreshAKToken() error {
 	}
 
 	return nil
+}
+
+// ValidateOAuthToken returns an error if the OAuth access token has expired.
+// OAuth tokens are not refreshed automatically; the user must log in again.
+func ValidateOAuthToken() error {
+	if config.IsTokenExpired() {
+		return fmt.Errorf("access token expired, please run 'nexaa login'")
+	}
+
+	return nil
+}
+
+func (client *Client) AccessTokenCreate() (string, error) {
+	resp, err := accessTokenCreate(context.Background(), *client.client)
+	if err != nil {
+		return "", err
+	}
+
+	return resp.GetAccessTokenCreate(), nil
 }

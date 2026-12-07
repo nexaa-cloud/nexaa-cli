@@ -5,7 +5,6 @@ package api
 import (
 	"context"
 	"encoding/json"
-	"time"
 
 	"github.com/Khan/genqlient/graphql"
 )
@@ -21,68 +20,6 @@ func (v *AllowListInput) GetIp() string { return v.Ip }
 
 // GetState returns AllowListInput.State, and is useful for accessing the field via an interface.
 func (v *AllowListInput) GetState() State { return v.State }
-
-type ApiKeyAuthorizationType string
-
-const (
-	ApiKeyAuthorizationTypeRead  ApiKeyAuthorizationType = "read"
-	ApiKeyAuthorizationTypeWrite ApiKeyAuthorizationType = "write"
-)
-
-var AllApiKeyAuthorizationType = []ApiKeyAuthorizationType{
-	ApiKeyAuthorizationTypeRead,
-	ApiKeyAuthorizationTypeWrite,
-}
-
-type ApiKeyInput struct {
-	Name           *string                   `json:"name"`
-	ValidUntil     *time.Time                `json:"validUntil"`
-	Authorizations []ApiKeyAuthorizationType `json:"authorizations"`
-}
-
-// GetName returns ApiKeyInput.Name, and is useful for accessing the field via an interface.
-func (v *ApiKeyInput) GetName() *string { return v.Name }
-
-// GetValidUntil returns ApiKeyInput.ValidUntil, and is useful for accessing the field via an interface.
-func (v *ApiKeyInput) GetValidUntil() *time.Time { return v.ValidUntil }
-
-// GetAuthorizations returns ApiKeyInput.Authorizations, and is useful for accessing the field via an interface.
-func (v *ApiKeyInput) GetAuthorizations() []ApiKeyAuthorizationType { return v.Authorizations }
-
-// ApiKeyResult includes the GraphQL fields of ApiKey requested by the fragment ApiKeyResult.
-type ApiKeyResult struct {
-	Identifier     string    `json:"identifier"`
-	Name           string    `json:"name"`
-	Authorizations []string  `json:"authorizations"`
-	ValidFrom      time.Time `json:"validFrom"`
-	ValidUntil     time.Time `json:"validUntil"`
-	Status         string    `json:"status"`
-}
-
-// GetIdentifier returns ApiKeyResult.Identifier, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetIdentifier() string { return v.Identifier }
-
-// GetName returns ApiKeyResult.Name, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetName() string { return v.Name }
-
-// GetAuthorizations returns ApiKeyResult.Authorizations, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetAuthorizations() []string { return v.Authorizations }
-
-// GetValidFrom returns ApiKeyResult.ValidFrom, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetValidFrom() time.Time { return v.ValidFrom }
-
-// GetValidUntil returns ApiKeyResult.ValidUntil, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetValidUntil() time.Time { return v.ValidUntil }
-
-// GetStatus returns ApiKeyResult.Status, and is useful for accessing the field via an interface.
-func (v *ApiKeyResult) GetStatus() string { return v.Status }
-
-type ApiKeyRevokeInput struct {
-	Identifier string `json:"identifier"`
-}
-
-// GetIdentifier returns ApiKeyRevokeInput.Identifier, and is useful for accessing the field via an interface.
-func (v *ApiKeyRevokeInput) GetIdentifier() string { return v.Identifier }
 
 type AutoScalingInput struct {
 	Replicas ReplicasInput             `json:"replicas"`
@@ -2919,22 +2856,6 @@ type VolumeResultContainersContainer struct {
 // GetName returns VolumeResultContainersContainer.Name, and is useful for accessing the field via an interface.
 func (v *VolumeResultContainersContainer) GetName() string { return v.Name }
 
-// __apiKeyCreateInput is used internally by genqlient
-type __apiKeyCreateInput struct {
-	ApiKeyInput ApiKeyInput `json:"apiKeyInput"`
-}
-
-// GetApiKeyInput returns __apiKeyCreateInput.ApiKeyInput, and is useful for accessing the field via an interface.
-func (v *__apiKeyCreateInput) GetApiKeyInput() ApiKeyInput { return v.ApiKeyInput }
-
-// __apiKeyRevokeInput is used internally by genqlient
-type __apiKeyRevokeInput struct {
-	ApiKeyRevokeInput ApiKeyRevokeInput `json:"apiKeyRevokeInput"`
-}
-
-// GetApiKeyRevokeInput returns __apiKeyRevokeInput.ApiKeyRevokeInput, and is useful for accessing the field via an interface.
-func (v *__apiKeyRevokeInput) GetApiKeyRevokeInput() ApiKeyRevokeInput { return v.ApiKeyRevokeInput }
-
 // __cloudDatabaseClusterCreateInput is used internally by genqlient
 type __cloudDatabaseClusterCreateInput struct {
 	CloudDatabaseClusterInput CloudDatabaseClusterCreateInput `json:"cloudDatabaseClusterInput"`
@@ -3325,24 +3246,6 @@ type accessTokenCreateResponse struct {
 
 // GetAccessTokenCreate returns accessTokenCreateResponse.AccessTokenCreate, and is useful for accessing the field via an interface.
 func (v *accessTokenCreateResponse) GetAccessTokenCreate() string { return v.AccessTokenCreate }
-
-// apiKeyCreateResponse is returned by apiKeyCreate on success.
-type apiKeyCreateResponse struct {
-	// Cost: complexity = 1500, multipliers = [], defaultMultiplier = null
-	ApiKeyCreate string `json:"apiKeyCreate"`
-}
-
-// GetApiKeyCreate returns apiKeyCreateResponse.ApiKeyCreate, and is useful for accessing the field via an interface.
-func (v *apiKeyCreateResponse) GetApiKeyCreate() string { return v.ApiKeyCreate }
-
-// apiKeyRevokeResponse is returned by apiKeyRevoke on success.
-type apiKeyRevokeResponse struct {
-	// Cost: complexity = 100, multipliers = [], defaultMultiplier = null
-	ApiKeyRevoke bool `json:"apiKeyRevoke"`
-}
-
-// GetApiKeyRevoke returns apiKeyRevokeResponse.ApiKeyRevoke, and is useful for accessing the field via an interface.
-func (v *apiKeyRevokeResponse) GetApiKeyRevoke() bool { return v.ApiKeyRevoke }
 
 // cloudDatabaseClusterCreateResponse is returned by cloudDatabaseClusterCreate on success.
 type cloudDatabaseClusterCreateResponse struct {
@@ -4074,97 +3977,6 @@ type deleteCloudDatabaseClusterUserResponse struct {
 func (v *deleteCloudDatabaseClusterUserResponse) GetCloudDatabaseClusterUserDelete() bool {
 	return v.CloudDatabaseClusterUserDelete
 }
-
-// getApiKeysApiKeysApiKey includes the requested fields of the GraphQL type ApiKey.
-type getApiKeysApiKeysApiKey struct {
-	ApiKeyResult `json:"-"`
-}
-
-// GetIdentifier returns getApiKeysApiKeysApiKey.Identifier, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetIdentifier() string { return v.ApiKeyResult.Identifier }
-
-// GetName returns getApiKeysApiKeysApiKey.Name, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetName() string { return v.ApiKeyResult.Name }
-
-// GetAuthorizations returns getApiKeysApiKeysApiKey.Authorizations, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetAuthorizations() []string { return v.ApiKeyResult.Authorizations }
-
-// GetValidFrom returns getApiKeysApiKeysApiKey.ValidFrom, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetValidFrom() time.Time { return v.ApiKeyResult.ValidFrom }
-
-// GetValidUntil returns getApiKeysApiKeysApiKey.ValidUntil, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetValidUntil() time.Time { return v.ApiKeyResult.ValidUntil }
-
-// GetStatus returns getApiKeysApiKeysApiKey.Status, and is useful for accessing the field via an interface.
-func (v *getApiKeysApiKeysApiKey) GetStatus() string { return v.ApiKeyResult.Status }
-
-func (v *getApiKeysApiKeysApiKey) UnmarshalJSON(b []byte) error {
-
-	if string(b) == "null" {
-		return nil
-	}
-
-	var firstPass struct {
-		*getApiKeysApiKeysApiKey
-		graphql.NoUnmarshalJSON
-	}
-	firstPass.getApiKeysApiKeysApiKey = v
-
-	err := json.Unmarshal(b, &firstPass)
-	if err != nil {
-		return err
-	}
-
-	err = json.Unmarshal(
-		b, &v.ApiKeyResult)
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-type __premarshalgetApiKeysApiKeysApiKey struct {
-	Identifier string `json:"identifier"`
-
-	Name string `json:"name"`
-
-	Authorizations []string `json:"authorizations"`
-
-	ValidFrom time.Time `json:"validFrom"`
-
-	ValidUntil time.Time `json:"validUntil"`
-
-	Status string `json:"status"`
-}
-
-func (v *getApiKeysApiKeysApiKey) MarshalJSON() ([]byte, error) {
-	premarshaled, err := v.__premarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	return json.Marshal(premarshaled)
-}
-
-func (v *getApiKeysApiKeysApiKey) __premarshalJSON() (*__premarshalgetApiKeysApiKeysApiKey, error) {
-	var retval __premarshalgetApiKeysApiKeysApiKey
-
-	retval.Identifier = v.ApiKeyResult.Identifier
-	retval.Name = v.ApiKeyResult.Name
-	retval.Authorizations = v.ApiKeyResult.Authorizations
-	retval.ValidFrom = v.ApiKeyResult.ValidFrom
-	retval.ValidUntil = v.ApiKeyResult.ValidUntil
-	retval.Status = v.ApiKeyResult.Status
-	return &retval, nil
-}
-
-// getApiKeysResponse is returned by getApiKeys on success.
-type getApiKeysResponse struct {
-	// Cost: complexity = 100, multipliers = [], defaultMultiplier = null
-	ApiKeys []getApiKeysApiKeysApiKey `json:"apiKeys"`
-}
-
-// GetApiKeys returns getApiKeysResponse.ApiKeys, and is useful for accessing the field via an interface.
-func (v *getApiKeysResponse) GetApiKeys() []getApiKeysApiKeysApiKey { return v.ApiKeys }
 
 // getCloudDatabaseClusterDatabasesCloudDatabaseCluster includes the requested fields of the GraphQL type CloudDatabaseCluster.
 type getCloudDatabaseClusterDatabasesCloudDatabaseCluster struct {
@@ -5146,70 +4958,6 @@ func accessTokenCreate(
 	}
 
 	data_ = &accessTokenCreateResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
-// The mutation executed by apiKeyCreate.
-const apiKeyCreate_Operation = `
-mutation apiKeyCreate ($apiKeyInput: ApiKeyInput!) {
-	apiKeyCreate(apiKeyInput: $apiKeyInput)
-}
-`
-
-func apiKeyCreate(
-	ctx_ context.Context,
-	client_ graphql.Client,
-	apiKeyInput ApiKeyInput,
-) (data_ *apiKeyCreateResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "apiKeyCreate",
-		Query:  apiKeyCreate_Operation,
-		Variables: &__apiKeyCreateInput{
-			ApiKeyInput: apiKeyInput,
-		},
-	}
-
-	data_ = &apiKeyCreateResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
-// The mutation executed by apiKeyRevoke.
-const apiKeyRevoke_Operation = `
-mutation apiKeyRevoke ($apiKeyRevokeInput: ApiKeyRevokeInput!) {
-	apiKeyRevoke(input: $apiKeyRevokeInput)
-}
-`
-
-func apiKeyRevoke(
-	ctx_ context.Context,
-	client_ graphql.Client,
-	apiKeyRevokeInput ApiKeyRevokeInput,
-) (data_ *apiKeyRevokeResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "apiKeyRevoke",
-		Query:  apiKeyRevoke_Operation,
-		Variables: &__apiKeyRevokeInput{
-			ApiKeyRevokeInput: apiKeyRevokeInput,
-		},
-	}
-
-	data_ = &apiKeyRevokeResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -6499,44 +6247,6 @@ func deleteCloudDatabaseClusterUser(
 	}
 
 	data_ = &deleteCloudDatabaseClusterUserResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
-// The query executed by getApiKeys.
-const getApiKeys_Operation = `
-query getApiKeys {
-	apiKeys {
-		... ApiKeyResult
-	}
-}
-fragment ApiKeyResult on ApiKey {
-	identifier
-	name
-	authorizations
-	validFrom
-	validUntil
-	status
-}
-`
-
-func getApiKeys(
-	ctx_ context.Context,
-	client_ graphql.Client,
-) (data_ *getApiKeysResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "getApiKeys",
-		Query:  getApiKeys_Operation,
-	}
-
-	data_ = &getApiKeysResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

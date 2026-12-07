@@ -1,5 +1,7 @@
 CURRENT_UID := $(shell id -u):$(shell id -g)
 
+.PHONY: setup lint test fmt generate-graphql validate build
+
 setup:
 	go mod vendor
 
@@ -15,7 +17,10 @@ fmt:
 generate-graphql:
 	GO111MODULE=on go run -mod=mod github.com/Khan/genqlient
 
-validate: fmt lint
+validate: fmt lint tidy test
 
 build:
 	go build -o nexaa .
+
+tidy:
+	go mod tidy

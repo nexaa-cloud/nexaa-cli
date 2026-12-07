@@ -7,6 +7,10 @@ Platform, which allows you to deploy containers very quickly.
 
 Make sure you have golang (>=1.23.0) running (either locally or in a container).
 
+## Development setup
+
+Run `make setup` once after cloning. It vendors dependencies.
+
 ## Building the binary
 
 Building the binary can simply be done by `go build -o nexaa-cli .`

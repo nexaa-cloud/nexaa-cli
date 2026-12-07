@@ -100,7 +100,7 @@ var createContainerCmd = &cobra.Command{
 			Ingresses:            []api.IngressInput{},
 			Type:                 api.ContainerTypeDefault,
 		}
-		
+
 		if healthCheckPath == "" && healthCheckPort != -1 {
 			log.Fatalf("Failed to create container: Missing flag --health-check-path")
 			return

@@ -82,5 +82,9 @@ func BuildClient() *Client {
 		}
 		return AKTokenClient()
 	}
+	if err := ValidateOAuthToken(); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR:", err)
+		os.Exit(1)
+	}
 	return NewClient()
 }

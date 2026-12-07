@@ -74,5 +74,4 @@ func init() {
 	rootCmd.AddCommand(resourcesCmd)
 	rootCmd.AddCommand(messageQueueCmd)
 	rootCmd.AddCommand(logoutCmd)
-	rootCmd.AddCommand(apiKeyCmd)
 }
