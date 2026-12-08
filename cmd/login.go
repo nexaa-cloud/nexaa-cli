@@ -21,7 +21,12 @@ var loginCmd = &cobra.Command{
 		username, _ := cmd.Flags().GetString("username")
 
 		envPassword := os.Getenv("NEXAA_PASSWORD")
+		oldEnvPassword := os.Getenv("TILAA_PASSWORD")
 		password, _ := cmd.Flags().GetString("password")
+
+		if envPassword == "" {
+			envPassword = oldEnvPassword
+		}
 
 		if password == "" {
 			password = envPassword
